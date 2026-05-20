@@ -1,0 +1,47 @@
+class CauseModel {
+  final int rank;
+  final String name;
+  final String description;
+  final List<String> tips;
+
+  const CauseModel({
+    required this.rank,
+    required this.name,
+    required this.description,
+    required this.tips,
+  });
+
+  factory CauseModel.fromJson(Map<String, dynamic> json) {
+    return CauseModel(
+      rank: json['rank'] as int,
+      name: json['name'] as String,
+      description: json['description'] as String,
+      tips: (json['tips'] as List<dynamic>).map((e) => e.toString()).toList(),
+    );
+  }
+}
+
+class AnalysisResultModel {
+  final List<CauseModel> causes;
+  final String department;
+  final String urgency;
+  final String summary;
+
+  const AnalysisResultModel({
+    required this.causes,
+    required this.department,
+    required this.urgency,
+    required this.summary,
+  });
+
+  factory AnalysisResultModel.fromJson(Map<String, dynamic> json) {
+    return AnalysisResultModel(
+      causes: (json['causes'] as List<dynamic>)
+          .map((e) => CauseModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      department: json['department'] as String,
+      urgency: json['urgency'] as String,
+      summary: json['summary'] as String,
+    );
+  }
+}
