@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mp/data/models/symptom_model.dart';
 import 'symptom_confirm_screen.dart';
 
+/// 증상 세부 내용 입력 화면
 class SymptomDetailScreen extends StatefulWidget {
   final String bodyPart;
   const SymptomDetailScreen({super.key, required this.bodyPart});
@@ -30,13 +31,13 @@ class _SymptomDetailScreenState extends State<SymptomDetailScreen> {
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // 헤더 및 부위 정보
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -45,20 +46,21 @@ class _SymptomDetailScreenState extends State<SymptomDetailScreen> {
                       ],
                     ),
                     const SizedBox(height: 20),
+
+                    // 통증 강도 선택
                     const Text('통증 강도', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: List.generate(5, (index) {
-                        int currentBlock = index + 1;
-                        bool isFilled = currentBlock <= intensity;
+                        int val = index + 1;
                         return GestureDetector(
-                          onTap: () => setState(() => intensity = currentBlock),
+                          onTap: () => setState(() => intensity = val),
                           child: Container(
                             width: MediaQuery.of(context).size.width * 0.15,
                             height: 24,
                             decoration: BoxDecoration(
-                              color: isFilled ? const Color(0xFF1976D2) : const Color(0xFF2C2C2C),
+                              color: val <= intensity ? const Color(0xFF1976D2) : const Color(0xFF2C2C2C),
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -76,23 +78,24 @@ class _SymptomDetailScreenState extends State<SymptomDetailScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
+
+                    // 지속 기간 선택
                     const Text('지속 기간', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Row(
-                      children: ['1일 미만', '2-3일', '1주+'].map((time) {
-                        bool isSelected = duration == time;
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
-                          child: ChoiceChip(
-                            label: Text(time),
-                            selected: isSelected,
-                            selectedColor: const Color(0xFF1976D2),
-                            onSelected: (val) => setState(() => duration = time),
-                          ),
-                        );
-                      }).toList(),
+                      children: ['1일 미만', '2-3일', '1주+'].map((time) => Padding(
+                        padding: const EdgeInsets.only(right: 8.0),
+                        child: ChoiceChip(
+                          label: Text(time),
+                          selected: duration == time,
+                          selectedColor: const Color(0xFF1976D2),
+                          onSelected: (_) => setState(() => duration = time),
+                        ),
+                      )).toList(),
                     ),
                     const SizedBox(height: 24),
+
+                    // 상세 증상 설명
                     const Text('상세 증상 설명', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     TextField(
@@ -108,6 +111,8 @@ class _SymptomDetailScreenState extends State<SymptomDetailScreen> {
                 ),
               ),
             ),
+
+            // 분석 요청 버튼
             SizedBox(
               width: double.infinity,
               height: 56,

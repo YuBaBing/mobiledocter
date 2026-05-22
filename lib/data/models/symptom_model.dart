@@ -1,3 +1,4 @@
+/// 증상 정보 모델
 class SymptomModel {
   final String part;
   final String desc;

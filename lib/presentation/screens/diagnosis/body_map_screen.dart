@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'symptom_detail_screen.dart'; // diagnosis 폴더 같은 위치라 상대경로 그대로
+import 'symptom_detail_screen.dart';
 
 // ─────────────────────────────────────────────
-// 신체 부위 enum
+// 신체 부위 정의
 // ─────────────────────────────────────────────
 enum BodyPart {
   head('머리', '두통, 어지러움, 탈모 등'),
@@ -46,7 +46,6 @@ class _BodyMapScreenState extends State<BodyMapScreen>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnim;
 
-  // ✅ 핵심 수정: SizedBox의 정확한 위치를 추적하는 GlobalKey
   final GlobalKey _bodyKey = GlobalKey();
 
   @override
@@ -154,7 +153,7 @@ class _BodyMapScreenState extends State<BodyMapScreen>
 
         return Center(
           child: SizedBox(
-            key: _bodyKey, // ✅ GlobalKey 부착
+            key: _bodyKey,
             width: modelWidth,
             height: modelHeight,
             child: AnimatedBuilder(
@@ -162,7 +161,6 @@ class _BodyMapScreenState extends State<BodyMapScreen>
               builder: (_, __) {
                 return GestureDetector(
                   onTapUp: (details) {
-                    // ✅ _bodyKey로 SizedBox의 RenderBox를 정확히 가져옴
                     final RenderBox? box =
                     _bodyKey.currentContext?.findRenderObject() as RenderBox?;
                     if (box == null) return;
@@ -398,7 +396,7 @@ class _BodyMapScreenState extends State<BodyMapScreen>
 }
 
 // ─────────────────────────────────────────────
-// CustomPainter: 인체 실루엣
+// 인체 실루엣 렌더러
 // ─────────────────────────────────────────────
 class BodySilhouettePainter extends CustomPainter {
   final BodyPart? selectedPart;

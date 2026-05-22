@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../profile/profile_input_screen.dart';
 
+/// [TermsScreen]
+/// 앱의 필수 이용 약관 고지 화면입니다. 사용자의 동의를 얻은 후 다음 단계로 이동합니다.
 class TermsScreen extends StatefulWidget {
   const TermsScreen({super.key});
 
@@ -10,16 +12,22 @@ class TermsScreen extends StatefulWidget {
 }
 
 class _TermsScreenState extends State<TermsScreen> {
+  /// 이용 약관 동의 상태 관리 변수
   bool isChecked = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('이용 약관'), backgroundColor: Colors.transparent, elevation: 0),
+      appBar: AppBar(
+        title: const Text('이용 약관'),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
           children: [
+            // 약관 본문 영역
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
@@ -35,6 +43,8 @@ class _TermsScreenState extends State<TermsScreen> {
                 ),
               ),
             ),
+
+            // 동의 체크박스 영역
             Row(
               children: [
                 Checkbox(
@@ -46,6 +56,8 @@ class _TermsScreenState extends State<TermsScreen> {
               ],
             ),
             const SizedBox(height: 16),
+
+            // 다음 화면 이동 버튼 (상태에 따라 활성화/비활성화)
             SizedBox(
               width: double.infinity,
               height: 56,
@@ -66,6 +78,7 @@ class _TermsScreenState extends State<TermsScreen> {
     );
   }
 
+  /// 약관 내용을 표시하는 공통 카드 위젯
   Widget _buildTermsBox(String title, String content) {
     return Container(
       width: double.infinity,

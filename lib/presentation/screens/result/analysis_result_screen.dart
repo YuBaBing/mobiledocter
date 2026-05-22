@@ -4,15 +4,17 @@ import 'package:mp/data/models/analysis_result_model.dart';
 import 'package:mp/presentation/widgets/custom_alert_box.dart';
 import 'package:mp/presentation/screens/result/next_step_screen.dart';
 
+/// AI 분석 결과 상세 화면
 class AnalysisResultScreen extends StatelessWidget {
   final AnalysisResultModel result;
+
   const AnalysisResultScreen({super.key, required this.result});
 
   Color _urgencyColor(String urgency) {
     switch (urgency) {
       case '높음': return Colors.redAccent;
       case '보통': return Colors.orangeAccent;
-      default:    return Colors.greenAccent;
+      default: return Colors.greenAccent;
     }
   }
 
@@ -37,7 +39,7 @@ class AnalysisResultScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // 요약 카드
+                    /// 분석 요약 카드
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
@@ -62,7 +64,8 @@ class AnalysisResultScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    // 추정 원인 카드들
+
+                    /// 추정 원인 리스트
                     ...result.causes.asMap().entries.map((entry) {
                       final cause = entry.value;
                       return Padding(
@@ -75,6 +78,7 @@ class AnalysisResultScreen extends StatelessWidget {
                         ),
                       );
                     }),
+
                     const CustomAlertBox(
                       message: '이 결과는 의료 진단이 아닙니다. 증상 지속 시 전문의 상담을 권장합니다.',
                     ),
@@ -82,6 +86,8 @@ class AnalysisResultScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            /// 하단 버튼
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
@@ -109,9 +115,9 @@ class AnalysisResultScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
+        color: color.withOpacity(0.15),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
+        border: Border.all(color: color.withOpacity(0.4)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

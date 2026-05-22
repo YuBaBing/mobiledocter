@@ -4,14 +4,14 @@ import 'package:mp/data/models/symptom_model.dart';
 import 'package:mp/presentation/widgets/custom_alert_box.dart';
 import 'package:mp/presentation/screens/result/loading_analysis_screen.dart';
 
+/// 입력된 증상 목록 확인 및 분석 시작 화면
 class SymptomConfirmScreen extends StatelessWidget {
   final List<SymptomModel> symptoms;
+
   const SymptomConfirmScreen({super.key, required this.symptoms});
 
   @override
   Widget build(BuildContext context) {
-    List<SymptomModel> completeList = List.from(symptoms);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('입력 확인'),
@@ -28,16 +28,18 @@ class SymptomConfirmScreen extends StatelessWidget {
               children: [
                 const Text('최종 제출 전 검토',
                     style: TextStyle(fontSize: 16, color: Colors.grey)),
-                Text('${completeList.length}개 부위',
+                Text('${symptoms.length}개 부위',
                     style: const TextStyle(color: Color(0xFF1976D2))),
               ],
             ),
             const SizedBox(height: 16),
+
+            /// 증상 리스트 출력
             Expanded(
               child: ListView.builder(
-                itemCount: completeList.length,
+                itemCount: symptoms.length,
                 itemBuilder: (context, index) {
-                  final item = completeList[index];
+                  final item = symptoms[index];
                   return Container(
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(16),
@@ -63,11 +65,14 @@ class SymptomConfirmScreen extends StatelessWidget {
                 },
               ),
             ),
+
             const CustomAlertBox(
               message: 'AI 분석은 참고용입니다. 진단이 아닙니다.',
               icon: Icons.gavel_outlined,
             ),
             const SizedBox(height: 16),
+
+            /// 분석 실행 버튼
             SizedBox(
               width: double.infinity,
               height: 56,
@@ -81,9 +86,7 @@ class SymptomConfirmScreen extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => LoadingAnalysisScreen(
-                        symptoms: completeList, // ✅ symptoms 전달
-                      ),
+                      builder: (_) => LoadingAnalysisScreen(symptoms: symptoms),
                     ),
                   );
                 },
@@ -101,6 +104,8 @@ class SymptomConfirmScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
+
+            /// 추가 입력 버튼
             SizedBox(
               width: double.infinity,
               height: 50,
@@ -111,8 +116,7 @@ class SymptomConfirmScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () => Navigator.pop(context),
-                child:
-                const Text('부위 추가', style: TextStyle(color: Colors.white)),
+                child: const Text('부위 추가', style: TextStyle(color: Colors.white)),
               ),
             ),
           ],

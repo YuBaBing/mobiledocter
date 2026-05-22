@@ -1,3 +1,4 @@
+/// 원인 분석 항목 모델
 class CauseModel {
   final int rank;
   final String name;
@@ -11,6 +12,7 @@ class CauseModel {
     required this.tips,
   });
 
+  /// JSON 객체에서 CauseModel 인스턴스 생성
   factory CauseModel.fromJson(Map<String, dynamic> json) {
     return CauseModel(
       rank: json['rank'] as int,
@@ -21,6 +23,7 @@ class CauseModel {
   }
 }
 
+/// 전체 분석 결과 모델
 class AnalysisResultModel {
   final List<CauseModel> causes;
   final String department;
@@ -34,6 +37,7 @@ class AnalysisResultModel {
     required this.summary,
   });
 
+  /// JSON 객체에서 AnalysisResultModel 및 중첩 CauseModel 리스트 생성
   factory AnalysisResultModel.fromJson(Map<String, dynamic> json) {
     return AnalysisResultModel(
       causes: (json['causes'] as List<dynamic>)
